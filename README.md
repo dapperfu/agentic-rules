@@ -1,5 +1,7 @@
 # Cursor Rules
 
+Vibe coding with a paper trail. Save the plan, commit every edit, and leave the certification paperwork on main.
+
 Cursor rules organized into atomic, focused, and actionable units.
 
 > 💡 **Want to customize these rules?** [Fork this repository](https://github.com/dapperfu/cursor_rules/fork) to create your own version with custom rules tailored to your needs.
@@ -36,6 +38,9 @@ cursor-rules
 
 # Run in a specific directory
 cursor-rules /path/to/your/project
+
+# Check out a branch of the rules submodule in the current project
+cursor-rules vibe
 
 # Update the script itself to the latest version
 cursor-rules update
