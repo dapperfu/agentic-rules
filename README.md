@@ -1,5 +1,7 @@
 # Cursor Rules
 
+For people writing stories. Keep a tone, land the scene, and obey the two house laws: story prose never uses the letter e, and a chapter with two or more women passes the Bechdel–Wallace test.
+
 Cursor rules organized into atomic, focused, and actionable units.
 
 > 💡 **Want to customize these rules?** [Fork this repository](https://github.com/dapperfu/cursor_rules/fork) to create your own version with custom rules tailored to your needs.
