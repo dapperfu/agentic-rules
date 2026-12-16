@@ -7,12 +7,14 @@
 # Usage:
 #   cursor-rules                    # Run in current directory
 #   cursor-rules /path/to/project   # Run in specified directory (creates dir if needed)
+#   cursor-rules <branch>           # Check out that branch of the .cursor/rules submodule
 #   cursor-rules update             # Update the script itself from the repo
 #
 # The script will automatically:
 #   - Create the directory if it doesn't exist
 #   - Initialize a git repository if one doesn't exist
 #   - Add/update the cursor_rules submodule
+#   - Check out a branch of that submodule when a branch name is given
 
 set -euo pipefail
 
@@ -123,8 +125,8 @@ install_submodule() {
         if git submodule add "$REPO_URL" "$SUBMODULE_PATH"; then
             echo -e "${GREEN}Successfully added cursor_rules as a submodule.${NC}"
             
-            # Initialize and update all submodules recursively
-            git submodule update --init --recursive
+            # Initialize only the cursor rules submodule. Do not init other submodules.
+            git submodule update --init "$SUBMODULE_PATH"
             
             echo ""
             echo -e "${GREEN}Installation complete!${NC}"
@@ -148,6 +150,79 @@ install_submodule() {
     fi
 }
 
+# A project path is absolute, explicitly relative, home-relative, or an existing directory.
+# Any other single argument is a branch name.
+is_project_path() {
+    local arg="$1"
+    case "$arg" in
+        /*|./*|../*|~|~/*) return 0 ;;
+    esac
+    if [ -d "$arg" ]; then
+        return 0
+    fi
+    return 1
+}
+
+# Confirm origin has the branch. Do not create it.
+require_origin_branch() {
+    local branch="$1"
+    if ! git check-ref-format --branch "$branch" >/dev/null 2>&1; then
+        echo -e "${RED}Error: '$branch' is not a valid branch name.${NC}" >&2
+        exit 1
+    fi
+    if ! git ls-remote --exit-code --heads "$REPO_URL" "$branch" >/dev/null 2>&1; then
+        echo -e "${RED}Error: Branch '$branch' was not found on origin, or the remote could not be reached.${NC}" >&2
+        exit 1
+    fi
+}
+
+# Put the submodule on the named branch and record that branch for later updates.
+checkout_submodule_branch() {
+    local branch="$1"
+    git submodule update --init "$SUBMODULE_PATH"
+    git -C "$SUBMODULE_PATH" fetch origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
+    git -C "$SUBMODULE_PATH" checkout -B "$branch" "origin/${branch}"
+    git submodule set-branch -b "$branch" "$SUBMODULE_PATH"
+}
+
+# Check out a branch of .cursor/rules in the current project.
+checkout_branch() {
+    local branch="$1"
+
+    require_origin_branch "$branch"
+
+    if ! git rev-parse --git-dir > /dev/null 2>&1; then
+        echo -e "${YELLOW}Not a git repository. Initializing git...${NC}"
+        git init .
+        echo -e "${GREEN}Git repository initialized.${NC}"
+    fi
+
+    mkdir -p .cursor
+
+    if git submodule status "$SUBMODULE_PATH" > /dev/null 2>&1; then
+        echo -e "${YELLOW}Checking out branch '$branch' in $SUBMODULE_PATH...${NC}"
+        checkout_submodule_branch "$branch"
+        echo -e "${GREEN}Checked out branch '$branch' in $SUBMODULE_PATH.${NC}"
+        echo ""
+        echo "Later updates of this submodule stay on '$branch'."
+        echo "To commit this in the project, run:"
+        echo "  git add .gitmodules $SUBMODULE_PATH"
+        echo "  git commit -m 'Check out cursor rules branch $branch'"
+    elif [ -d "$SUBMODULE_PATH" ] || [ -f "$SUBMODULE_PATH" ]; then
+        echo -e "${RED}Error: $SUBMODULE_PATH already exists but is not a git submodule.${NC}" >&2
+        echo "Please remove it first or use a different path." >&2
+        exit 1
+    else
+        echo -e "${GREEN}Adding cursor_rules as a submodule at $SUBMODULE_PATH on branch '$branch'...${NC}"
+        git submodule add -b "$branch" "$REPO_URL" "$SUBMODULE_PATH"
+        checkout_submodule_branch "$branch"
+        echo ""
+        echo -e "${GREEN}Checked out branch '$branch' in $SUBMODULE_PATH.${NC}"
+        echo ""
+        echo "Cursor will automatically load all .mdc files from this directory."
+    fi
+}
+
 # Parse command line arguments
 if [ $# -eq 0 ]; then
     # No arguments - run in current directory
@@ -155,7 +230,10 @@ if [ $# -eq 0 ]; then
 elif [ "$1" = "update" ]; then
     # Update command - update the script itself
     update_script
-else
+elif is_project_path "$1"; then
     # Path argument - run in specified directory
     install_submodule "$1"
+else
+    # Branch argument - check out that branch of the rules submodule
+    checkout_branch "$1"
 fi
