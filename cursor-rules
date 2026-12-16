@@ -125,8 +125,8 @@ install_submodule() {
         if git submodule add "$REPO_URL" "$SUBMODULE_PATH"; then
             echo -e "${GREEN}Successfully added cursor_rules as a submodule.${NC}"
             
-            # Initialize and update all submodules recursively
-            git submodule update --init --recursive
+            # Initialize only the cursor rules submodule. Do not init other submodules.
+            git submodule update --init "$SUBMODULE_PATH"
             
             echo ""
             echo -e "${GREEN}Installation complete!${NC}"
@@ -179,7 +179,7 @@ require_origin_branch() {
 # Put the submodule on the named branch and record that branch for later updates.
 checkout_submodule_branch() {
     local branch="$1"
-    git submodule update --init --recursive "$SUBMODULE_PATH"
+    git submodule update --init "$SUBMODULE_PATH"
     git -C "$SUBMODULE_PATH" fetch origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
     git -C "$SUBMODULE_PATH" checkout -B "$branch" "origin/${branch}"
     git submodule set-branch -b "$branch" "$SUBMODULE_PATH"
