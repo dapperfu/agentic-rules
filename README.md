@@ -1,5 +1,7 @@
 # Cursor Rules
 
+The formal shop copy. Safety standards, certification-shaped commits, and house rules for Python, Rust, AI, and Docker.
+
 Cursor rules organized into atomic, focused, and actionable units.
 
 > 💡 **Want to customize these rules?** [Fork this repository](https://github.com/dapperfu/cursor_rules/fork) to create your own version with custom rules tailored to your needs.
@@ -36,6 +38,9 @@ cursor-rules
 
 # Run in a specific directory
 cursor-rules /path/to/your/project
+
+# Check out a branch of the rules submodule in the current project
+cursor-rules main
 
 # Update the script itself to the latest version
 cursor-rules update
