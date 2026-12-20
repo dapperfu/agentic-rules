@@ -23,7 +23,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-REPO_URL="https://github.com/dapperfu/cursor_rules.git"
+REPO_URL="${RULES_REPO_URL:-https://github.com/dapperfu/cursor_rules.git}"
 SCRIPT_URL="https://raw.githubusercontent.com/dapperfu/cursor_rules/main/scripts/rules"
 SUBMODULE_PATH=".rules"
 
