@@ -1,7 +1,5 @@
 ---
-description: Git user configuration for automated commits with model name specification
-globs: []
-alwaysApply: true
+description: "Git user configuration for automated commits with model name specification"
 ---
 
 # Git User Configuration
@@ -12,7 +10,7 @@ Before committing, the git user SHALL be configured to identify automated commit
 
 ## Name Configuration
 
-The git `user.name` SHALL be configured to `"$(whoami) | Cursor.sh | <model>"` (or OS-specific equivalents) to identify automated commits from AI assistance.
+The git `user.name` SHALL be configured to `"$(whoami) | Claude Code | <model>"` (or OS-specific equivalents) to identify automated commits from AI assistance.
 
 ### OS-Specific Syntax
 
@@ -56,29 +54,33 @@ The following are valid model names that SHALL be used:
 
 **Unix-like (Linux/macOS/Git Bash):**
 ```bash
-git config user.name "$(whoami) | Cursor.sh | Auto"
-git config user.name "$(whoami) | Cursor.sh | Composer 1"
-git config user.name "$(whoami) | Cursor.sh | GPT-5.1"
+git config user.name "$(whoami) | Claude Code | Auto"
+git config user.name "$(whoami) | Claude Code | Composer 1"
+git config user.name "$(whoami) | Claude Code | {model}"
 ```
 
 **Windows CMD:**
 ```cmd
-git config user.name "%USERNAME% | Cursor.sh | Auto"
-git config user.name "%USERNAME% | Cursor.sh | Composer 1"
-git config user.name "%USERNAME% | Cursor.sh | GPT-5.1"
+git config user.name "%USERNAME% | Claude Code | Auto"
+git config user.name "%USERNAME% | Claude Code | Composer 1"
+git config user.name "%USERNAME% | Claude Code | {model}"
 ```
 
 **Windows PowerShell:**
 ```powershell
-git config user.name "$env:USERNAME | Cursor.sh | Auto"
-git config user.name "$env:USERNAME | Cursor.sh | Composer 1"
-git config user.name "$env:USERNAME | Cursor.sh | GPT-5.1"
+git config user.name "$env:USERNAME | Claude Code | Auto"
+git config user.name "$env:USERNAME | Claude Code | Composer 1"
+git config user.name "$env:USERNAME | Claude Code | {model}"
 ```
+
+`{model}` means "put the real model name here". Write the actual model name in its place, for example `GPT-5.1`. `{model}` itself SHALL NOT appear in the configured name.
+
+The IDE (`Claude Code`) and the model MUST both appear in `user.name`. A `user.name` that leaves out either one is invalid.
 
 **Incorrect Usage (SHALL NOT be used):**
 ```bash
-git config user.name "$(whoami) | Cursor.sh | <model>"  # Literal placeholder
-git config user.name "$(whoami) | Cursor.sh | model"     # Literal string "model"
+git config user.name "$(whoami) | Claude Code | <model>"  # Literal placeholder
+git config user.name "$(whoami) | Claude Code | model"     # Literal string "model"
 ```
 
 ## Email Configuration
