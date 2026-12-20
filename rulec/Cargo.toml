@@ -1,0 +1,10 @@
+[package]
+name = "rulec"
+version = "0.1.0"
+edition = "2021"
+description = "Bi-directional Claude Code <-> Cursor rule converter and validator"
+
+[dependencies]
+
+[profile.release]
+strip = true
