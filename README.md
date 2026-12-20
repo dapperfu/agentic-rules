@@ -1,4 +1,4 @@
-# Cursor Rules
+# Claude & Cursor Rules
 
 Vibe coding with a paper trail. Save the plan, commit every edit, and leave the certification paperwork on main.
 
