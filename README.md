@@ -4,7 +4,7 @@ Vibe coding with a paper trail. Save the plan, commit every edit, and leave the 
 
 Cursor rules organized into atomic, focused, and actionable units.
 
-> 💡 **Want to customize these rules?** [Fork this repository](https://github.com/dapperfu/cursor_rules/fork) to create your own version with custom rules tailored to your needs.
+> 💡 **Want to customize these rules?** [Fork this repository](https://github.com/dapperfu/agentic-rules/fork) to create your own version with custom rules tailored to your needs.
 
 ## Installation
 
@@ -16,7 +16,7 @@ One script, `rules`, installs the rules for both **Claude** and **Cursor**:
 
 ```bash
 mkdir -p ~/.local/bin
-curl -fsSL -o ~/.local/bin/rules https://raw.githubusercontent.com/dapperfu/cursor_rules/vibe/scripts/rules
+curl -fsSL -o ~/.local/bin/rules https://raw.githubusercontent.com/dapperfu/agentic-rules/vibe/scripts/rules
 chmod +x ~/.local/bin/rules
 ```
 
@@ -75,7 +75,7 @@ cd /path/to/your/project
 mkdir -p .cursor
 
 # Add this repository as a submodule
-git submodule add https://github.com/dapperfu/cursor_rules.git .cursor/rules
+git submodule add https://github.com/dapperfu/agentic-rules.git .cursor/rules
 
 # Initialize and update submodules
 git submodule update --init --recursive
@@ -128,7 +128,7 @@ cd /path/to/your/project
 mkdir -p .cursor
 
 # Clone the repository directly
-git clone https://github.com/dapperfu/cursor_rules.git .cursor/rules
+git clone https://github.com/dapperfu/agentic-rules.git .cursor/rules
 
 # Remove the .git directory to make it part of your project
 rm -rf .cursor/rules/.git
@@ -136,7 +136,7 @@ rm -rf .cursor/rules/.git
 
 #### Method B: Fork and Clone Your Fork
 
-1. [Fork this repository](https://github.com/dapperfu/cursor_rules/fork) to your GitHub account
+1. [Fork this repository](https://github.com/dapperfu/agentic-rules/fork) to your GitHub account
 2. Clone your fork into your project:
 
 ```bash
@@ -147,7 +147,7 @@ cd /path/to/your/project
 mkdir -p .cursor
 
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/cursor_rules.git .cursor/rules
+git clone https://github.com/YOUR_USERNAME/agentic-rules.git .cursor/rules
 
 # Remove the .git directory to make it part of your project
 rm -rf .cursor/rules/.git
@@ -169,7 +169,7 @@ Or if you're using a fork:
 ```bash
 cd .cursor/rules
 # Add upstream if not already added
-git remote add upstream https://github.com/dapperfu/cursor_rules.git 2>/dev/null || true
+git remote add upstream https://github.com/dapperfu/agentic-rules.git 2>/dev/null || true
 # Fetch and merge upstream changes
 git fetch upstream
 git merge upstream/main
