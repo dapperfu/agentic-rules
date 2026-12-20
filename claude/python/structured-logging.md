@@ -1,4 +1,8 @@
 ---
+description: "Python Structured Logging"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Structured Logging

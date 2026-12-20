@@ -1,4 +1,8 @@
 ---
+description: "Python Database Migrations"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Database Migrations

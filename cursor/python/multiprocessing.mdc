@@ -1,3 +1,9 @@
+---
+description: Python Multiprocessing
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Multiprocessing
 
 ## Requirement

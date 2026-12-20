@@ -1,4 +1,8 @@
 ---
+description: "Python Caching"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Caching

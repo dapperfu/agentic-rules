@@ -1,4 +1,8 @@
 ---
+description: "Python Singleton Patterns"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Singleton Patterns

@@ -1,4 +1,8 @@
 ---
+description: "Python Database Query Optimization"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Database Query Optimization

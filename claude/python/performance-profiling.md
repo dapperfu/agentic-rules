@@ -1,4 +1,8 @@
 ---
+description: "Python Performance Profiling"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Performance Profiling

@@ -1,3 +1,9 @@
+---
+description: Python String Formatting
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python String Formatting
 
 ## Requirement

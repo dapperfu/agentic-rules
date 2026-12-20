@@ -1,4 +1,8 @@
 ---
+description: "Python Multiprocessing"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Multiprocessing

@@ -1,4 +1,8 @@
 ---
+description: "Python Module Organization"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Module Organization

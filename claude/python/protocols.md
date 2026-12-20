@@ -1,4 +1,8 @@
 ---
+description: "Python Protocols"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Protocols

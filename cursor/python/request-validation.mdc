@@ -1,3 +1,9 @@
+---
+description: Python API Request Validation
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python API Request Validation
 
 ## Requirement

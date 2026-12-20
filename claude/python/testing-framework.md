@@ -1,4 +1,8 @@
 ---
+description: "Python Testing Framework"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Testing Framework

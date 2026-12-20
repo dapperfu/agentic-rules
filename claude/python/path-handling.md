@@ -1,4 +1,8 @@
 ---
+description: "Python Path Handling"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Path Handling

@@ -1,4 +1,8 @@
 ---
+description: "Python Secrets Management"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Secrets Management

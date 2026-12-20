@@ -1,3 +1,9 @@
+---
+description: Docker Health Checks
+globs: ["Dockerfile", "**/Dockerfile", "Dockerfile.*", "**/Dockerfile.*", "*.dockerfile", "**/*.dockerfile", "docker-compose*.yml", "**/docker-compose*.yml", "compose*.yml", "**/compose*.yml", ".dockerignore", "**/.dockerignore"]
+alwaysApply: false
+---
+
 # Docker Health Checks
 
 ## Requirement

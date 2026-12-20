@@ -1,4 +1,8 @@
 ---
+description: "Python API Versioning"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python API Versioning

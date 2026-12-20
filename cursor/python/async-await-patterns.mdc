@@ -1,3 +1,9 @@
+---
+description: Python Async/Await Patterns
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Async/Await Patterns
 
 ## Requirement

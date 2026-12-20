@@ -1,4 +1,8 @@
 ---
+description: "Python Main Module Patterns"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Main Module Patterns

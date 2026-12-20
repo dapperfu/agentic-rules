@@ -1,4 +1,8 @@
 ---
+description: "Python Docstring Examples"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Docstring Examples

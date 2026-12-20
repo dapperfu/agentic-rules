@@ -1,3 +1,9 @@
+---
+description: Python Singleton Patterns
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Singleton Patterns
 
 ## Requirement

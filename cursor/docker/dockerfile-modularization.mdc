@@ -1,3 +1,9 @@
+---
+description: Dockerfile Modularization
+globs: ["Dockerfile", "**/Dockerfile", "Dockerfile.*", "**/Dockerfile.*", "*.dockerfile", "**/*.dockerfile", "docker-compose*.yml", "**/docker-compose*.yml", "compose*.yml", "**/compose*.yml", ".dockerignore", "**/.dockerignore"]
+alwaysApply: false
+---
+
 # Dockerfile Modularization
 
 ## Requirement

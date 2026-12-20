@@ -1,3 +1,9 @@
+---
+description: Rust Debugging Requirement
+globs: ["*.rs", "**/*.rs"]
+alwaysApply: false
+---
+
 # Rust Debugging Requirement
 
 ## Requirement

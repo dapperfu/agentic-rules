@@ -1,3 +1,9 @@
+---
+description: Python Context Managers
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Context Managers
 
 ## Requirement

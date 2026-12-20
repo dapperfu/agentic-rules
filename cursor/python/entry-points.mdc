@@ -1,3 +1,9 @@
+---
+description: Python Entry Points
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Entry Points
 
 ## Requirement

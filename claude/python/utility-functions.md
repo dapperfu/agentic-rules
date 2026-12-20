@@ -1,4 +1,8 @@
 ---
+description: "Python Utility Functions"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Utility Functions

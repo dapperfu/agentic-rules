@@ -1,4 +1,8 @@
 ---
+description: "Python Pre-commit Hooks"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Pre-commit Hooks

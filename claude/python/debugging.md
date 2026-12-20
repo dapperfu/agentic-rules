@@ -1,4 +1,8 @@
 ---
+description: "Python Debugging Requirement"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Debugging Requirement

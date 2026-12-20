@@ -1,3 +1,9 @@
+---
+description: Python Date/Time Handling
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Date/Time Handling
 
 ## Requirement

@@ -1,4 +1,8 @@
 ---
+description: "Python Exception Handling"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Exception Handling

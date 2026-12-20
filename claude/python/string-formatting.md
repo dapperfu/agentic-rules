@@ -1,4 +1,8 @@
 ---
+description: "Python String Formatting"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python String Formatting

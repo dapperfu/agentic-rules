@@ -1,3 +1,9 @@
+---
+description: Python Main Module Patterns
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Main Module Patterns
 
 ## Requirement

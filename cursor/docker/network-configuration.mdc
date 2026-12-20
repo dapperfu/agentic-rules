@@ -1,3 +1,9 @@
+---
+description: Docker Network Configuration
+globs: ["Dockerfile", "**/Dockerfile", "Dockerfile.*", "**/Dockerfile.*", "*.dockerfile", "**/*.dockerfile", "docker-compose*.yml", "**/docker-compose*.yml", "compose*.yml", "**/compose*.yml", ".dockerignore", "**/.dockerignore"]
+alwaysApply: false
+---
+
 # Docker Network Configuration
 
 ## Requirement

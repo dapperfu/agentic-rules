@@ -1,4 +1,8 @@
 ---
+description: "Python Context Managers"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Context Managers
