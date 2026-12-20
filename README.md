@@ -12,45 +12,52 @@ You can use these rules in your project in several ways: using the installation 
 
 ### Option 1: Installation Script (Easiest)
 
-The quickest way to install cursor rules is using the provided installation script:
+One script, `rules`, installs the rules for both **Claude** and **Cursor**:
 
 ```bash
-# Download and install the script
-curl -o ~/.local/bin/cursor-rules https://raw.githubusercontent.com/dapperfu/cursor_rules/main/cursor-rules
-chmod +x ~/.local/bin/cursor-rules
+mkdir -p ~/.local/bin
+curl -fsSL -o ~/.local/bin/rules https://raw.githubusercontent.com/dapperfu/cursor_rules/vibe/scripts/rules
+chmod +x ~/.local/bin/rules
+```
 
-# Make sure ~/.local/bin is in your PATH
-# Add to ~/.bashrc or ~/.zshrc if needed:
-# export PATH="$HOME/.local/bin:$PATH"
+Make sure `~/.local/bin` is on your `PATH` (`export PATH="$HOME/.local/bin:$PATH"` in `~/.bashrc` or `~/.zshrc`).
 
-# Run from your project root
-cd /path/to/your/project
-cursor-rules
+Then, from your project root:
+
+```bash
+# Claude: links .rules/claude to .claude/rules
+rules claude vibe
+
+# Cursor: links .rules/cursor to .cursor/rules
+rules cursor vibe
 ```
 
 #### Command-Line Options
 
-The script supports several usage modes:
-
 ```bash
-# Run in current directory (default)
-cursor-rules
-
-# Run in a specific directory
-cursor-rules /path/to/your/project
-
-# Check out a branch of the rules submodule in the current project
-cursor-rules vibe
-
-# Update the script itself to the latest version
-cursor-rules update
+rules <tool> <branch> [project]   # tool is claude or cursor; project defaults to the current directory
+rules update                      # update the script itself
 ```
 
 The script will:
-- Automatically detect if `.cursor/rules` is already a submodule
-- Add it as a new submodule if it doesn't exist
-- Update it to the latest version if it already exists
-- Handle all necessary git operations
+- Add this repository once as a git submodule at `.rules`, on the named branch (both tools share it)
+- Link `.claude/rules` or `.cursor/rules` to the matching subdirectory
+- Initialize git in the project if needed
+- Create `AGENTS.md` if it does not exist (any tool):
+
+  ```markdown
+  # Agentic Agent Instructions
+
+  Follow all IDE rules in .cursor/rules/ and .claude/rules/ for development
+  ```
+
+- For Claude installs, create `CLAUDE.md` if it does not exist:
+
+  ```markdown
+  # Claude Rules
+
+  Follow all rules in .claude/rules/
+  ```
 
 ### Option 2: Git Submodule (Recommended)
 
