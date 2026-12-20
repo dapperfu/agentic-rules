@@ -1,3 +1,9 @@
+---
+description: Python API Documentation
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python API Documentation
 
 ## Requirement

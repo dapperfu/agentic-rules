@@ -1,4 +1,18 @@
 ---
+description: "Docker Multi-Architecture Support"
+paths:
+  - "Dockerfile"
+  - "**/Dockerfile"
+  - "Dockerfile.*"
+  - "**/Dockerfile.*"
+  - "*.dockerfile"
+  - "**/*.dockerfile"
+  - "docker-compose*.yml"
+  - "**/docker-compose*.yml"
+  - "compose*.yml"
+  - "**/compose*.yml"
+  - ".dockerignore"
+  - "**/.dockerignore"
 ---
 
 # Docker Multi-Architecture Support

@@ -1,4 +1,8 @@
 ---
+description: "Python Date/Time Handling"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Date/Time Handling

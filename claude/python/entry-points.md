@@ -1,4 +1,8 @@
 ---
+description: "Python Entry Points"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Entry Points

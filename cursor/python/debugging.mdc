@@ -1,3 +1,9 @@
+---
+description: Python Debugging Requirement
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Debugging Requirement
 
 ## Requirement

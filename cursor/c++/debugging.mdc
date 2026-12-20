@@ -1,3 +1,9 @@
+---
+description: C++ Debugging Requirement
+globs: ["*.cpp", "**/*.cpp", "*.hpp", "**/*.hpp", "*.h", "**/*.h", "*.cc", "**/*.cc", "*.cxx", "**/*.cxx", "*.hxx", "**/*.hxx"]
+alwaysApply: false
+---
+
 # C++ Debugging Requirement
 
 ## Requirement

@@ -1,4 +1,8 @@
 ---
+description: "Python Input Validation"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Input Validation

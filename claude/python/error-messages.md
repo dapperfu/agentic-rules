@@ -1,4 +1,8 @@
 ---
+description: "Python Error Messages"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Error Messages

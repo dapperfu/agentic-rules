@@ -1,4 +1,8 @@
 ---
+description: "Python Async/Await Patterns"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Async/Await Patterns

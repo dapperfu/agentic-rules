@@ -1,4 +1,8 @@
 ---
+description: "Python API Documentation"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python API Documentation

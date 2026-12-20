@@ -1,4 +1,8 @@
 ---
+description: "Python API Request Validation"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python API Request Validation

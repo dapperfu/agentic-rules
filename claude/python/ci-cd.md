@@ -1,4 +1,8 @@
 ---
+description: "Python CI/CD Requirements"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python CI/CD Requirements

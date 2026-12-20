@@ -1,3 +1,9 @@
+---
+description: Python Test Coverage
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Test Coverage
 
 ## Requirement

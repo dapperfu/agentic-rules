@@ -1,3 +1,9 @@
+---
+description: C Debugging Requirement
+globs: ["*.c", "**/*.c", "*.h", "**/*.h"]
+alwaysApply: false
+---
+
 # C Debugging Requirement
 
 ## Requirement

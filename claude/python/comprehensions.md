@@ -1,4 +1,8 @@
 ---
+description: "Python Comprehensions"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Comprehensions

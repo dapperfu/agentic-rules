@@ -1,4 +1,18 @@
 ---
+description: "C++ Debugging Requirement"
+paths:
+  - "*.cpp"
+  - "**/*.cpp"
+  - "*.hpp"
+  - "**/*.hpp"
+  - "*.h"
+  - "**/*.h"
+  - "*.cc"
+  - "**/*.cc"
+  - "*.cxx"
+  - "**/*.cxx"
+  - "*.hxx"
+  - "**/*.hxx"
 ---
 
 # C++ Debugging Requirement

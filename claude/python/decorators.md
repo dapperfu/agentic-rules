@@ -1,4 +1,8 @@
 ---
+description: "Python Decorators"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Decorators

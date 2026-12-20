@@ -1,4 +1,8 @@
 ---
+description: "Python Test Coverage"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Test Coverage

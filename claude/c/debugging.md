@@ -1,4 +1,10 @@
 ---
+description: "C Debugging Requirement"
+paths:
+  - "*.c"
+  - "**/*.c"
+  - "*.h"
+  - "**/*.h"
 ---
 
 # C Debugging Requirement

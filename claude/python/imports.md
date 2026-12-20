@@ -1,4 +1,8 @@
 ---
+description: "Python Import Organization"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Import Organization

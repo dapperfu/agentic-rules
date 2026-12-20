@@ -1,4 +1,8 @@
 ---
+description: "Python Dependency Pinning"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Dependency Pinning

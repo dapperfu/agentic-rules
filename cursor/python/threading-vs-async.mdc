@@ -1,3 +1,9 @@
+---
+description: Python Threading vs Async
+globs: ["*.py", "**/*.py"]
+alwaysApply: false
+---
+
 # Python Threading vs Async
 
 ## Requirement

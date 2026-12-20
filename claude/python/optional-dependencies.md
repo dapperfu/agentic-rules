@@ -1,4 +1,8 @@
 ---
+description: "Python Optional Dependencies"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Optional Dependencies

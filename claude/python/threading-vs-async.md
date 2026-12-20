@@ -1,4 +1,8 @@
 ---
+description: "Python Threading vs Async"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Threading vs Async

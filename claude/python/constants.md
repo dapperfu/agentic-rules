@@ -1,4 +1,8 @@
 ---
+description: "Python Constants"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Constants

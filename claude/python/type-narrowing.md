@@ -1,4 +1,8 @@
 ---
+description: "Python Type Narrowing"
+paths:
+  - "*.py"
+  - "**/*.py"
 ---
 
 # Python Type Narrowing

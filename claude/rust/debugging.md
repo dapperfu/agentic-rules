@@ -1,4 +1,8 @@
 ---
+description: "Rust Debugging Requirement"
+paths:
+  - "*.rs"
+  - "**/*.rs"
 ---
 
 # Rust Debugging Requirement
