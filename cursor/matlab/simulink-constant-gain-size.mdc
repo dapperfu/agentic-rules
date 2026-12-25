@@ -12,7 +12,7 @@ In every Simulink block diagram (`.slx`, `.mdl`, including subsystems, libraries
 
 ## How
 
-When building or editing a model through the MATLAB MCP server (`matlab/matlab-mcp.md`), set the block `Position` width from the length of its `Value` or `Gain` string, then confirm in the diagram that the value is shown in full.
+When building or editing a model through the MATLAB MCP server (`matlab/matlab-mcp.mdc`), set the block `Position` width from the length of its `Value` or `Gain` string, then confirm in the diagram that the value is shown in full.
 
 ## Rationale
 
