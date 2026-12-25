@@ -12,7 +12,7 @@ In every Simulink block diagram (`.slx`, `.mdl`, including subsystems, libraries
 
 ## How
 
-Through the MATLAB MCP server (`matlab/matlab-mcp.md`), give the source port a name and mark it as a test point. A named line shows its label in the diagram; do not hide it.
+Through the MATLAB MCP server (`matlab/matlab-mcp.mdc`), give the source port a name and mark it as a test point. A named line shows its label in the diagram; do not hide it.
 
 ```matlab
 ph = get_param(blk, 'PortHandles');
