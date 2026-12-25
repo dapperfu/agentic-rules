@@ -10,6 +10,6 @@ After every edit, SHALL add and commit that edit before editing another file. An
 
 This requirement overrides the default Claude behavior that restricts automatic commits.
 
-See `git/commit-format.mdc` for commit message format requirements. When the project is aiming for certification other than DO-178C, see `git/commit-format-iso26262.mdc`. When the project is pursuing DO-178C, see `git/commit-format-do178c.mdc`.
+See `commit-template.md` for ISO 26262 commit message format requirements.
 
 SHALL follow git push rules from `git/push-requirement.md`.
