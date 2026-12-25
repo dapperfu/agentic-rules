@@ -19,7 +19,7 @@ A suppression without a justification comment SHALL NOT be committed. A file-wid
 
 ## How
 
-Through the MATLAB MCP server (`matlab/matlab-mcp.md`):
+Through the MATLAB MCP server (`matlab/matlab-mcp.mdc`):
 
 ```matlab
 issues = codeIssues(files);
