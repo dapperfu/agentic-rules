@@ -3,21 +3,20 @@
 # rules: install a ruleset from this repository into a project.
 #
 # The repository is added once as a git submodule at .rules, on the named
-# branch. One subdirectory of it is then linked to the tool's rules directory:
+# branch. Both tool directories are then linked:
 #
-#   cursor  ->  .cursor/rules  ->  .rules/cursor
-#   claude  ->  .claude/rules  ->  .rules/claude
+#   .cursor/rules  ->  .rules/cursor
+#   .claude/rules  ->  .rules/claude
 #
-# Every install creates AGENTS.md, if missing, pointing at both rule trees.
-# A claude install also creates CLAUDE.md, if missing, pointing at .claude/rules/.
+# Every install creates AGENTS.md and CLAUDE.md, if missing.
 #
 # Usage:
-#   rules <tool> <branch> [project]   # e.g. rules claude vibe
-#   rules update                      # update this script from the repo
+#   rules [branch] [project]          # default branch: vibe
+#   rules update                      # update this script; refresh .rules if present
+#   rules update <branch> [project]   # switch .rules to that branch
 #
 # The project defaults to the current directory. It is created and
-# git-initialized if needed. Every tool in one project shares the .rules
-# submodule, so they all follow the same branch.
+# git-initialized if needed. Install and update commit the files they change.
 
 set -euo pipefail
 
@@ -29,6 +28,7 @@ NC='\033[0m'
 REPO_URL="${RULES_REPO_URL:-https://github.com/dapperfu/agentic-rules.git}"
 SCRIPT_URL="https://raw.githubusercontent.com/dapperfu/agentic-rules/vibe/scripts/rules"
 SUBMODULE_PATH=".rules"
+DEFAULT_BRANCH="vibe"
 
 die() { echo -e "${RED}Error: $*${NC}" >&2; exit 1; }
 info() { echo -e "${YELLOW}$*${NC}"; }
@@ -37,22 +37,15 @@ ok() { echo -e "${GREEN}$*${NC}"; }
 usage() {
     cat <<EOF
 Usage:
-  rules <tool> <branch> [project]
+  rules [branch] [project]
   rules update
+  rules update <branch> [project]
 
-Tools:
-  cursor   link .rules/cursor to .cursor/rules
-  claude   link .rules/claude to .claude/rules
+  rules                     install both Cursor and Claude rules from vibe
+  rules <branch>            install both Cursor and Claude rules from that branch
+  rules update              update this script; refresh installed project rules
+  rules update <branch>     switch the project's .rules submodule to that branch
 EOF
-}
-
-# The tool's rules directory in the project.
-link_path_for() {
-    case "$1" in
-        cursor) echo ".cursor/rules" ;;
-        claude) echo ".claude/rules" ;;
-        *) return 1 ;;
-    esac
 }
 
 update_script() {
@@ -81,6 +74,17 @@ require_origin_branch() {
         || die "'$branch' is not a valid branch name."
     git ls-remote --exit-code --heads "$REPO_URL" "$branch" >/dev/null 2>&1 \
         || die "Branch '$branch' was not found on origin, or the remote could not be reached."
+}
+
+# Branch recorded for .rules, or vibe when none is recorded.
+current_rules_branch() {
+    local branch
+    branch="$(git config -f .gitmodules --get "submodule.${SUBMODULE_PATH}.branch" 2>/dev/null || true)"
+    if [ -n "$branch" ]; then
+        echo "$branch"
+    else
+        echo "$DEFAULT_BRANCH"
+    fi
 }
 
 # Add .rules or move it to the branch, and record the branch for later updates.
@@ -147,47 +151,98 @@ ensure_agents_md() {
     ok "Created AGENTS.md."
 }
 
-install() {
-    local tool="$1" branch="$2" project="$3" link_path
+# Stage only the files this installer owns, then commit when something changed.
+commit_owned() {
+    local message="$1"
+    local paths=()
+    local path
 
-    link_path="$(link_path_for "$tool")" || { usage >&2; die "Unknown tool '$tool'."; }
-    require_origin_branch "$branch"
+    for path in .gitmodules "$SUBMODULE_PATH" .cursor/rules .claude/rules AGENTS.md CLAUDE.md; do
+        if [ -e "$path" ] || [ -L "$path" ]; then
+            paths+=("$path")
+        fi
+    done
 
+    [ "${#paths[@]}" -gt 0 ] || return 0
+    git add -- "${paths[@]}"
+    if git diff --cached --quiet; then
+        ok "Nothing to commit."
+        return 0
+    fi
+    git commit -m "$message"
+    ok "Committed: $message"
+}
+
+prepare_project() {
+    local project="$1"
     mkdir -p "$project"
     cd "$project"
     if ! git rev-parse --git-dir >/dev/null 2>&1; then
         info "Not a git repository. Initializing git..."
         git init .
     fi
+}
 
+apply_rules() {
+    local branch="$1"
+    require_origin_branch "$branch"
     ensure_submodule "$branch"
-    link_rules "$tool" "$link_path"
+    link_rules cursor ".cursor/rules"
+    link_rules claude ".claude/rules"
     ensure_agents_md
-    local extra=" AGENTS.md"
-    if [ "$tool" = claude ]; then
-        ensure_claude_md
-        extra="$extra CLAUDE.md"
-    fi
+    ensure_claude_md
+}
 
-    echo ""
-    echo "To commit this in the project, run:"
-    echo "  git add .gitmodules $SUBMODULE_PATH $link_path$extra"
-    echo "  git commit -m 'Install $tool rules from branch $branch'"
+install() {
+    local branch="$1" project="$2"
+    prepare_project "$project"
+    apply_rules "$branch"
+    commit_owned "Install rules from branch $branch"
+}
+
+update_project() {
+    local branch="$1" project="$2"
+    prepare_project "$project"
+    if ! git submodule status "$SUBMODULE_PATH" >/dev/null 2>&1 && [ ! -e "$SUBMODULE_PATH" ]; then
+        die "$SUBMODULE_PATH is not installed. Run: rules $branch"
+    fi
+    apply_rules "$branch"
+    commit_owned "Updated rules by user: $(whoami)@$(hostname)"
+}
+
+refresh_installed_project() {
+    local branch
+    if ! git rev-parse --git-dir >/dev/null 2>&1; then
+        return 0
+    fi
+    if ! git submodule status "$SUBMODULE_PATH" >/dev/null 2>&1; then
+        return 0
+    fi
+    branch="$(current_rules_branch)"
+    apply_rules "$branch"
+    commit_owned "Updated rules by user: $(whoami)@$(hostname)"
 }
 
 case "${1:-}" in
     update)
-        [ $# -eq 1 ] || { usage >&2; exit 1; }
-        update_script
+        if [ $# -eq 1 ]; then
+            update_script
+            refresh_installed_project
+        elif [ $# -eq 2 ] || [ $# -eq 3 ]; then
+            update_project "$2" "${3:-$(pwd)}"
+        else
+            usage >&2
+            exit 1
+        fi
         ;;
     -h|--help)
         usage
         ;;
     *)
-        if [ $# -lt 2 ] || [ $# -gt 3 ]; then
+        if [ $# -gt 2 ]; then
             usage >&2
             exit 1
         fi
-        install "$1" "$2" "${3:-$(pwd)}"
+        install "${1:-$DEFAULT_BRANCH}" "${2:-$(pwd)}"
         ;;
 esac
