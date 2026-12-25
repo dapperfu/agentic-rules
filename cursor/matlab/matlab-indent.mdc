@@ -10,7 +10,7 @@ alwaysApply: false
 
 Every MATLAB document (`.m` and `.mlx`) that is created or modified SHALL be automatically indented with MATLAB's own smart indent before it is saved.
 
-Indentation SHALL come from MATLAB, not from hand spacing, another formatter, or a text editor. Per `matlab/matlab-mcp.md`, this SHALL be done through the MATLAB MCP server.
+Indentation SHALL come from MATLAB, not from hand spacing, another formatter, or a text editor. Per `matlab/matlab-mcp.mdc`, this SHALL be done through the MATLAB MCP server.
 
 ## How
 
