@@ -16,7 +16,7 @@ In every Simulink block diagram (`.slx`, `.mdl`, including subsystems, libraries
 
 ## How
 
-When adding lines through the MATLAB MCP server (`matlab/matlab-mcp.md`), use `add_line(..., 'autorouting', 'smart')`, and reorder blocks or ports when routing alone cannot remove a crossing.
+When adding lines through the MATLAB MCP server (`matlab/matlab-mcp.mdc`), use `add_line(..., 'autorouting', 'smart')`, and reorder blocks or ports when routing alone cannot remove a crossing.
 
 Turn on the bump in Simulink Preferences > Editor > Line crossing style > Line Hop.
 
