@@ -12,7 +12,7 @@ Before a Simulink model or library (`.slx`, `.mdl`) that was created or modified
 
 ## How
 
-Through the MATLAB MCP server (`matlab/matlab-mcp.md`), open each system and fit it to view before saving:
+Through the MATLAB MCP server (`matlab/matlab-mcp.mdc`), open each system and fit it to view before saving:
 
 ```matlab
 systems = [{mdl}; find_system(mdl, 'LookUnderMasks', 'all', 'BlockType', 'SubSystem')];
