@@ -16,7 +16,7 @@ In every Simulink block diagram (`.slx`, `.mdl`, including subsystems, libraries
 
 ## How
 
-When building or editing a model through the MATLAB MCP server (`matlab/matlab-mcp.md`), set each block's `Position` explicitly. `Simulink.BlockDiagram.arrangeSystem` may be used as a starting layout, then checked against this rule.
+When building or editing a model through the MATLAB MCP server (`matlab/matlab-mcp.mdc`), set each block's `Position` explicitly. `Simulink.BlockDiagram.arrangeSystem` may be used as a starting layout, then checked against this rule.
 
 ## Rationale
 
