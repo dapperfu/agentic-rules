@@ -12,7 +12,7 @@ In every Simulink block diagram (`.slx`, `.mdl`, including subsystems, libraries
 
 ## How
 
-Through the MATLAB MCP server (`matlab/matlab-mcp.md`):
+Through the MATLAB MCP server (`matlab/matlab-mcp.mdc`):
 
 ```matlab
 blocks = find_system(mdl, 'LookUnderMasks', 'all', 'Type', 'Block');
