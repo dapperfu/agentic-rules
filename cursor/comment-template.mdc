@@ -29,10 +29,10 @@ Reference: {{plan_requirement_or_technical_document}}
 `Reference` uses one label. Repeat that line when more than one reference applies.
 
 - A checked-off plan TODO with no requirement id: `Reference: plans/20261210_205900_upload-retry.md`
-- A requirement line item, including a TODO that carries a requirement id: `Reference: Req: REQ-014, plans/20261210_205900_upload-retry.md`. The path is the plan file for that Build. That single line cites the requirement id and the plan path.
+- A requirement line item, including a TODO that carries a requirement id: `Reference: Req: SRS001, plans/20261210_205900_upload-retry.md`. The path is the plan file for that Build. That single line cites the requirement id and the plan path. A system-level requirement SHALL use a MIL-STD-498 identifier. A modeling item or system goal MAY use `<NOUN>-<ID>`, for example `Reference: Req: GOAL-001, plans/20261210_205900_upload-retry.md`. See `strictdoc/requirement-ids.mdc`.
 - A technical document, when one applies: an additional line with a repository-relative path to a PDF or another stable technical document (standard, datasheet, or specification), plus a clause or section when one was used. Example: `Reference: docs/storage-api.pdf, clause 4.2`
 
-The commit-message `Requirements:` line in `commit-template.mdc` applies when the project has a `reqs/` directory. This source `Reference` line cites the plan file.
+The commit-message `Requirements:` line in `commit-template.mdc` applies when the project has a `reqs/` directory. This source `Reference` line cites the same requirement identifier and the plan file.
 
 ## C
 
@@ -45,7 +45,7 @@ One `/* */` block SHALL immediately precede the function or the block it explain
  * Assumptions: The upload is idempotent.
  * Constraints: Only one retry, and only on connection reset.
  * Reference: docs/storage-api.pdf, clause 4.2
- * Reference: Req: REQ-014, plans/20261210_205900_upload-retry.md
+ * Reference: Req: SRS001, plans/20261210_205900_upload-retry.md
  */
 void upload_with_retry(void)
 {
@@ -63,7 +63,7 @@ One `/* */` block SHALL immediately precede the declaration or block it explains
  * Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
  * Assumptions: The upload is idempotent.
  * Constraints: Only one retry, and only on connection reset.
- * Reference: Req: REQ-014, plans/20261210_205900_upload-retry.md
+ * Reference: Req: SRS001, plans/20261210_205900_upload-retry.md
  */
 void Uploader::upload_with_retry()
 {
@@ -80,7 +80,7 @@ Python has no block comment, and a docstring is not this record. The record SHAL
 # Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
 # Assumptions: The upload is idempotent.
 # Constraints: Only one retry, and only on connection reset.
-# Reference: Req: REQ-014, plans/20261210_205900_upload-retry.md
+# Reference: Req: SRS001, plans/20261210_205900_upload-retry.md
 def upload_with_retry() -> None:
     pass
 ```
@@ -94,7 +94,7 @@ For items (`fn`, `struct`, `enum`, `const`, `static`, `mod`, `trait`, `impl`), t
 /// Rationale: The storage API closes idle sockets, and a second attempt usually succeeds.
 /// Assumptions: The upload is idempotent.
 /// Constraints: Only one retry, and only on connection reset.
-/// Reference: Req: REQ-014, plans/20261210_205900_upload-retry.md
+/// Reference: Req: SRS001, plans/20261210_205900_upload-retry.md
 fn upload_with_retry() {
     // Implementation
 }
