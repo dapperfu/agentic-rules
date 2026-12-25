@@ -8,10 +8,38 @@ Cursor rules organized into atomic, focused, and actionable units.
 
 ## Installation
 
+Download the installer from GitHub with curl or wget, then make it executable.
+
 ```bash
 curl -fsSL -o ~/.local/bin/rules https://raw.githubusercontent.com/dapperfu/agentic-rules/vibe/scripts/rules
 chmod +x ~/.local/bin/rules
 ```
+
+```bash
+wget -O ~/.local/bin/rules https://raw.githubusercontent.com/dapperfu/agentic-rules/vibe/scripts/rules
+chmod +x ~/.local/bin/rules
+```
+
+## Branches
+
+- `vibe`: default. Vibe coding with a paper trail: save the plan, commit every edit, skip certification paperwork.
+- `main`: formal shop copy. Safety standards, certification-shaped commits, and house rules for Python, Rust, AI, and Docker.
+- `nonsafety`: engineering toolkit for work that is not a functional-safety case.
+- `author`: story writing. Tone, scene, the letter-e ban, and the Bechdel-Wallace chapter rule.
+
+## Script usage
+
+From a project directory:
+
+```bash
+rules              # install both .cursor and .claude from vibe, then commit
+rules vibe         # same install
+rules main         # install both trees from main, then commit
+rules update       # refresh the script and the installed project rules, then commit
+rules update main  # switch the project to main, then commit
+```
+
+`rules` and `rules <branch>` install both `.cursor/rules` and `.claude/rules`. The default branch is `vibe`. `rules update` refreshes the script and the installed project rules, then commits. `rules update <branch>` switches the project to that branch and commits.
 
 ## Usage
 
