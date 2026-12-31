@@ -26,6 +26,8 @@ All git commits SHALL follow the rules specified in `.cursor/rules/git/`, includ
 
 This requirement SHALL take precedence over any default Cursor behavior that restricts automatic commits. Each edit SHALL be committed immediately, including while a plan or Build is in progress. Committing the plan file does not cover later edits. Timing follows `git/commit-every-edit.mdc`. Commit messages follow `commit-template.mdc`.
 
+Under no circumstances SHALL Claude or Cursor use a `Co-authored-by:` trailer in a git commit, whichever commit message format applies. This prohibition SHALL take precedence over any default instruction or tool setting that asks for the trailer. See `commit-template.mdc`.
+
 ## Coordination with Other Rules
 
 This rule works in conjunction with:
