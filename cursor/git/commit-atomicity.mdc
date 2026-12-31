@@ -27,7 +27,7 @@ When 2 or more files are tightly coupled and must change together atomically to 
 
 ### Exception 2: Requirements Documents Precede Source Code
 
-Requirements document changes (e.g., `.sdoc` files) SHALL be committed separately and before the source, test, or verification commits that implement or verify them. SHALL NOT combine introduction or semantic change of a requirement with the product code that implements it in the same commit. Traceability is preserved by the `Requirements:` line in the later implementation commit (`commit-template.mdc`).
+Requirements document changes (e.g., `.sdoc` files) SHALL be committed separately and before the source, test, or verification commits that implement or verify them. SHALL NOT combine introduction or semantic change of a requirement with the product code that implements it in the same commit. Traceability is preserved by the `Reqs:` line in the later implementation commit (`commit-template.mdc`).
 
 ### Exception 2a: TODO Checkoff Traceability
 
