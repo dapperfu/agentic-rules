@@ -12,9 +12,9 @@ When executing a CURSOR plan:
 2. That checkoff SHALL be committed together with the file changes that complete that TODO. Which files belong in one commit follows `git/commit-atomicity.md`. When those files are committed together under an exception there, the checkoff SHALL be in that same commit when those files complete the TODO. When the checkoff completes a different TODO, it SHALL be a separate commit.
 3. Each edit SHALL be committed before the next edit, per `git/commit-every-edit.md`. Creating the plan file, finishing a prompt, or finishing the plan SHALL NOT stand in for those commits.
 
-Commit message text follows `commit-template.md`.
+Commit message text follows `commit-template.md`, including the separate `Requirements:` link and the `Plans:` link as `<line>@plans/<plan file>.md`.
 
-Code that completes a checked-off plan TODO, and code that implements a requirement line item from a markdown file, SHALL have a source comment with `Reference` as specified in `comment-template.md`.
+Code that completes a checked-off plan TODO SHALL have a source comment with `Plans: <line>@plans/<plan file>.md`. Code that implements a requirement SHALL have `Requirements:` linking to that requirement, or `None`. Both follow `comment-template.md`.
 
 ## Rationale
 
